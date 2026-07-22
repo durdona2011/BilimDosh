@@ -1,0 +1,56 @@
+// ============================================================
+// FIRESTORE XAVFSIZLIK QOIDALARI
+// ============================================================
+// Firebase Console → Firestore Database → Rules bo'limiga
+// shu qoidalarni to'liq nusxalab, "Publish" tugmasini bosing.
+// ============================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Foydalanuvchi profillari: hamma o'qiy oladi (ism, ball ko'rinishi uchun),
+    // faqat egasi o'z profilini to'liq yoza oladi. Boshqa foydalanuvchilar
+    // faqat "ball" maydonini oshirishi mumkin (ovoz/tasdiqlash uchun ball berish).
+    match /foydalanuvchilar/{userId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && (
+        request.auth.uid == userId ||
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ball'])
+      );
+      allow delete: if false;
+    }
+
+    // Savollar: hamma o'qiy oladi, faqat tizimga kirganlar yoza/yangilay oladi,
+    // faqat egasi o'chira oladi.
+    match /savollar/{savolId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null;
+      allow delete: if request.auth != null
+        && request.auth.uid == resource.data.muallifId;
+    }
+
+    // Testlar: hamma o'qiy oladi, faqat tizimga kirganlar yaratadi,
+    // faqat egasi yangilay/o'chira oladi.
+    match /testlar/{testId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null
+        && request.auth.uid == resource.data.muallifId;
+    }
+
+    // Test natijalari: hamma o'qiy oladi (reyting uchun),
+    // faqat tizimga kirganlar o'z natijasini qo'sha oladi,
+    // faqat tegishli testning egasi ularni o'chira oladi (test o'chirilganda).
+    match /natijalar/{natijaId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.foydalanuvchiId;
+      allow update: if false;
+      allow delete: if request.auth != null
+        && get(/databases/$(database)/documents/testlar/$(resource.data.testId)).data.muallifId == request.auth.uid;
+    }
+  }
+}

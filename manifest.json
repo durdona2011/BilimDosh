@@ -1,0 +1,26 @@
+{
+  "name": "Bilimdosh — O'quvchilar uchun savol-javob platformasi",
+  "short_name": "Bilimdosh",
+  "description": "O'smirlar va maktab o'quvchilari bilimlarini o'zaro almashadigan, savollariga hamjihatlikda javob topadigan platforma.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#2F4858",
+  "orientation": "portrait",
+  "lang": "uz",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

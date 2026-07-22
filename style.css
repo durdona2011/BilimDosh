@@ -1,0 +1,213 @@
+/* ============ DIZAYN TOKENLARI ============ */
+:root{
+  --rang-fon: #FAF8F4;          /* asosiy fon — issiq oq */
+  --rang-yuza: #FFFFFF;         /* kartalar foni */
+  --rang-matn: #211D1A;         /* asosiy matn */
+  --rang-matn-yumshoq: #6B6259; /* ikkinchi darajali matn */
+  --rang-chegara: #E7E1D8;      /* nozik chiziqlar */
+  --rang-asosiy: #2F4858;       /* chuqur ko'k-yashil — ishonch */
+  --rang-urgu: #E0793C;         /* qizg'ish-sariq — energiya, savol/javob urg'usi */
+  --rang-muvaffaqiyat: #3F7D5C; /* tasdiqlangan javob */
+
+  --shrift-sarlavha: 'Sarlavha', Georgia, 'Times New Roman', serif;
+  --shrift-matn: 'Asosiy', -apple-system, 'Segoe UI', sans-serif;
+
+  --radius: 14px;
+  --soya: 0 2px 10px rgba(33, 29, 26, 0.06);
+}
+
+*{ box-sizing: border-box; margin:0; padding:0; }
+
+body{
+  background: var(--rang-fon);
+  color: var(--rang-matn);
+  font-family: var(--shrift-matn);
+  line-height: 1.5;
+}
+
+a{ color: inherit; text-decoration: none; }
+ul{ list-style:none; }
+button{ font-family: inherit; cursor:pointer; border:none; }
+
+/* ============ HEADER / NAVIGATSIYA ============ */
+.header{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--rang-yuza);
+  border-bottom: 1px solid var(--rang-chegara);
+}
+
+.header__ichki{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo{
+  font-family: var(--shrift-sarlavha);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--rang-asosiy);
+}
+.logo span{ color: var(--rang-urgu); }
+
+.nav{
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rang-matn-yumshoq);
+}
+.nav a:hover{ color: var(--rang-asosiy); }
+.nav a.faol{ color: var(--rang-asosiy); }
+
+.header__amallar{ display:flex; gap:10px; align-items:center; }
+
+.tugma{
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tugma--asosiy{ background: var(--rang-urgu); color: #fff; }
+.tugma--asosiy:hover{ background: #c9672e; }
+.tugma--chiziqli{ background: transparent; color: var(--rang-asosiy); border: 1px solid var(--rang-chegara); }
+
+/* ============ ASOSIY KOMPONOVKA: 3 USTUN ============ */
+.asosiy-komponovka{
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 220px 1fr 260px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ----- Chap panel: filtrlar ----- */
+.panel{
+  background: var(--rang-yuza);
+  border: 1px solid var(--rang-chegara);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.panel h3{
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rang-matn-yumshoq);
+  margin-bottom: 12px;
+}
+.fanlar-royxati li{ margin-bottom: 8px; }
+.fanlar-royxati a{
+  display:flex; justify-content: space-between;
+  font-size: 14px; padding: 6px 8px; border-radius: 8px;
+}
+.fanlar-royxati a:hover{ background: var(--rang-fon); }
+.fanlar-royxati a.faol-fan{ background: rgba(47,72,88,0.08); color: var(--rang-asosiy); font-weight: 600; }
+.fanlar-royxati .son{ color: var(--rang-matn-yumshoq); font-size: 12px; }
+
+/* ----- O'rta ustun: lenta ----- */
+.lenta{ display:flex; flex-direction:column; gap:16px; }
+
+.savol-yozish-qisqa{
+  background: var(--rang-yuza);
+  border: 1px solid var(--rang-chegara);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display:flex; gap:12px; align-items:center;
+}
+.avatar{
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--rang-asosiy);
+  color:#fff; display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size: 14px; flex-shrink:0;
+}
+.savol-yozish-qisqa input{
+  flex:1; border:1px solid var(--rang-chegara); border-radius: 999px;
+  padding: 10px 16px; font-size: 14px; background: var(--rang-fon);
+}
+
+.savol-karta{
+  background: var(--rang-yuza);
+  border: 1px solid var(--rang-chegara);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--soya);
+}
+.savol-karta__sarlavha{
+  display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+}
+.savol-karta__meta{ display:flex; gap:8px; align-items:center; margin-bottom: 8px; }
+.fan-belgisi{
+  font-size: 11px; font-weight:700; text-transform:uppercase;
+  background: rgba(47,72,88,0.08); color: var(--rang-asosiy);
+  padding: 3px 9px; border-radius: 999px;
+}
+.vaqt{ font-size: 12px; color: var(--rang-matn-yumshoq); }
+
+.savol-karta h2{
+  font-family: var(--shrift-sarlavha);
+  font-size: 18px;
+  margin: 4px 0 8px;
+}
+.savol-karta p{ color: var(--rang-matn-yumshoq); font-size: 14px; margin-bottom: 14px; }
+
+.savol-karta__statistika{
+  display:flex; gap: 18px; font-size: 13px; color: var(--rang-matn-yumshoq);
+  border-top: 1px solid var(--rang-chegara); padding-top: 12px;
+}
+.savol-karta__statistika strong{ color: var(--rang-matn); }
+.tasdiqlangan{ color: var(--rang-muvaffaqiyat); font-weight:600; }
+
+/* ----- O'ng panel: top yordamchilar ----- */
+.top-yordamchi{
+  display:flex; align-items:center; gap:10px; margin-bottom: 14px;
+}
+.top-yordamchi__ism{ font-size: 14px; font-weight:600; }
+.top-yordamchi__ball{ font-size: 12px; color: var(--rang-matn-yumshoq); }
+
+/* ============ HEADERDAGI FOYDALANUVCHI BELGISI ============ */
+.header__foydalanuvchi{
+  display:flex; align-items:center; gap:8px;
+  font-size: 14px; font-weight:600; color: var(--rang-matn);
+  padding: 4px 10px 4px 4px; border-radius: 999px;
+  border: 1px solid var(--rang-chegara);
+}
+.header__foydalanuvchi:hover{ border-color: var(--rang-asosiy); }
+.avatar--kichik{ width:28px; height:28px; font-size:11px; }
+
+/* ============ BO'SH HOLAT ============ */
+.bosh-holat{
+  text-align:center; padding: 40px 20px; color: var(--rang-matn-yumshoq);
+  background: var(--rang-yuza); border:1px solid var(--rang-chegara); border-radius: var(--radius);
+}
+.bosh-holat .bosh-emoji{ font-size: 34px; display:block; margin-bottom:10px; }
+.bosh-holat a{ color: var(--rang-urgu); font-weight:700; }
+
+/* ============ FAN BELGISI TANLASH (test yaratishda) ============ */
+select.fan-tanlov{
+  border:1px solid var(--rang-chegara); border-radius: 999px;
+  padding: 8px 14px; font-size: 13px; background: var(--rang-fon); color: var(--rang-matn);
+  font-family: inherit;
+}
+
+/* ============ QIDIRUV MAYDONI ============ */
+.qidiruv-maydon{
+  width:100%; padding: 12px 16px; border:1px solid var(--rang-chegara); border-radius: 999px;
+  font-size: 14px; background: var(--rang-yuza); color: var(--rang-matn); font-family: inherit;
+  outline:none; transition: border-color 0.2s;
+}
+.qidiruv-maydon:focus{ border-color: var(--rang-asosiy); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 880px){
+  .asosiy-komponovka{ grid-template-columns: 1fr; }
+  .nav{ display:none; } /* mobil uchun keyin gamburger-menyu qo'shiladi */
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilimdosh — Kirish</title>
+
+  <!-- Umumiy stilllar -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Kirish sahifasi stillari -->
+  <link rel="stylesheet" href="kirish.css">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2F4858">
+  <link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+  <div class="auth-sahifa">
+    <div class="auth-karta">
+
+      <div class="auth-logo">Bilim<span>dosh</span></div>
+      <p class="auth-tavsif">O'quvchilar bilim almashish platformasi</p>
+
+      <!-- Tab: Kirish / Ro'yxatdan o'tish -->
+      <div class="tab-qator">
+        <button class="tab faol" id="tab-kirish" onclick="tabOzgartir('kirish')">Kirish</button>
+        <button class="tab" id="tab-royxat" onclick="tabOzgartir('royxat')">Ro'yxatdan o'tish</button>
+      </div>
+
+      <!-- ===== KIRISH FORMASI ===== -->
+      <div class="forma-blok korinsin" id="forma-kirish">
+
+        <div class="maydon">
+          <label>Email</label>
+          <input type="text" id="kirish-email" placeholder="misol@gmail.com">
+          <div class="xato-xabar" id="kirish-email-xato">To'g'ri email kiriting</div>
+        </div>
+
+        <div class="maydon">
+          <label>Parol</label>
+          <div class="parol-quti">
+            <input type="password" id="kirish-parol" placeholder="Parolingiz">
+            <button class="parol-koz" onclick="parolKor('kirish-parol', this)">👁</button>
+          </div>
+          <div class="xato-xabar" id="kirish-parol-xato">Parol kamida 6 ta belgi bo'lishi kerak</div>
+        </div>
+
+        <button class="asosiy-tugma" onclick="kirishni_tekshir()">Kirish</button>
+
+        <p class="yordam-matn" style="margin-top:12px">
+          <a href="#" onclick="tiklashniKorsat()">Parolni unutdingizmi?</a>
+        </p>
+
+        <div class="ajratuvchi">yoki</div>
+
+        <p class="yordam-matn">
+          Hisob yo'qmi?
+          <a href="#" onclick="tabOzgartir('royxat')">Ro'yxatdan o'ting</a>
+        </p>
+
+      </div>
+
+      <!-- ===== PAROLNI TIKLASH FORMASI ===== -->
+      <div class="forma-blok" id="forma-tiklash">
+        <p class="yordam-matn" style="margin-bottom:16px">
+          Email manzilingizni kiriting — parolni tiklash havolasini yuboramiz.
+        </p>
+        <div class="maydon">
+          <label>Email</label>
+          <input type="text" id="tiklash-email" placeholder="misol@gmail.com">
+          <div class="xato-xabar" id="tiklash-email-xato">To'g'ri email kiriting</div>
+        </div>
+        <button class="asosiy-tugma" onclick="parolniTiklashSurash()">Havola yuborish</button>
+        <p class="yordam-matn" style="margin-top:14px">
+          <a href="#" onclick="tabOzgartir('kirish')">← Kirishga qaytish</a>
+        </p>
+      </div>
+
+      <!-- ===== RO'YXATDAN O'TISH FORMASI ===== -->
+      <div class="forma-blok" id="forma-royxat">
+
+        <div class="maydon">
+          <label>Ism va familiya</label>
+          <input type="text" id="royxat-ism" placeholder="Masalan: Aziz Karimov">
+          <div class="xato-xabar" id="royxat-ism-xato">Ismingizni kiriting</div>
+        </div>
+
+        <div class="maydon">
+          <label>Email</label>
+          <input type="email" id="royxat-email" placeholder="misol@gmail.com">
+          <div class="xato-xabar" id="royxat-email-xato">To'g'ri email kiriting</div>
+        </div>
+
+        <div class="maydon">
+          <label>Sinf</label>
+          <select id="royxat-sinf" onchange="oqituvchiFaniniKorsat()">
+            <option value="">Sinfingizni tanlang</option>
+            <option>1-sinf</option>
+            <option>2-sinf</option>
+            <option>3-sinf</option>
+            <option>4-sinf</option>
+            <option>5-sinf</option>
+            <option>6-sinf</option>
+            <option>7-sinf</option>
+            <option>8-sinf</option>
+            <option>9-sinf</option>
+            <option>10-sinf</option>
+            <option>11-sinf</option>
+            <option>Talaba</option>
+            <option>O'qituvchi</option>
+          </select>
+          <div class="xato-xabar" id="royxat-sinf-xato">Sinfingizni tanlang</div>
+        </div>
+
+        <div class="maydon" id="oqituvchi-fani-maydon" style="display:none">
+          <label>Qaysi fandan dars berasiz?</label>
+          <select id="royxat-oqituvchi-fani">
+            <option value="">Yo'nalishni tanlang</option>
+            <option>Ona tili va adabiyot</option>
+            <option>Matematika</option>
+            <option>Fizika</option>
+            <option>Kimyo</option>
+            <option>Biologiya</option>
+            <option>Tarix</option>
+            <option>Geografiya</option>
+            <option>Ingliz tili</option>
+            <option>Rus tili</option>
+            <option>Informatika</option>
+            <option>Chizmachilik</option>
+            <option>Musiqa</option>
+            <option>Tasviriy san'at</option>
+            <option>Jismoniy tarbiya</option>
+            <option>Texnologiya</option>
+            <option>Huquq</option>
+            <option>Boshqa</option>
+          </select>
+          <div class="xato-xabar" id="oqituvchi-fani-xato">Dars beradigan faningizni tanlang</div>
+        </div>
+
+        <div class="maydon">
+          <label>Parol</label>
+          <div class="parol-quti">
+            <input type="password" id="royxat-parol" placeholder="Kamida 6 ta belgi">
+            <button class="parol-koz" onclick="parolKor('royxat-parol', this)">👁</button>
+          </div>
+          <div class="xato-xabar" id="royxat-parol-xato">Parol kamida 6 ta belgi bo'lishi kerak</div>
+        </div>
+
+        <button class="asosiy-tugma" onclick="royxatni_tekshir()">Hisob yaratish</button>
+
+        <p class="yordam-matn" style="margin-top:10px;font-size:11.5px">
+          Ro'yxatdan o'tish orqali <a href="shartlar.html" target="_blank">Foydalanish shartlari</a>
+          va <a href="maxfiylik.html" target="_blank">Maxfiylik siyosati</a>ga rozilik bildirasiz.
+        </p>
+
+        <div class="ajratuvchi">yoki</div>
+
+        <p class="yordam-matn">
+          Hisob bormi?
+          <a href="#" onclick="tabOzgartir('kirish')">Kiring</a>
+        </p>
+
+      </div>
+
+      <!-- ===== MUVAFFAQIYAT PANELI ===== -->
+      <div class="muvaffaqiyat-panel" id="muvaffaqiyat">
+        <div class="muvaffaqiyat-doira">✓</div>
+        <h3 style="margin-bottom:8px; color:var(--rang-asosiy)">Xush kelibsiz!</h3>
+        <p class="yordam-matn" id="muvaffaqiyat-matn" style="margin-bottom:20px"></p>
+        <button class="asosiy-tugma" onclick="window.location.href='index.html'">
+          Bosh sahifaga o'tish
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="db.js"></script>
+  <script src="kirish.js"></script>
+
+  
+</body>
+</html>

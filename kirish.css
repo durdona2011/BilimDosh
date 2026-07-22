@@ -1,0 +1,230 @@
+/* ============ KIRISH SAHIFASI STILLARI ============ */
+
+.auth-sahifa {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--rang-fon);
+}
+
+.auth-karta {
+  background: var(--rang-yuza);
+  border: 1px solid var(--rang-chegara);
+  border-radius: 20px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 4px 24px rgba(33,29,26,0.08);
+}
+
+.auth-logo {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--rang-asosiy);
+  text-align: center;
+  margin-bottom: 6px;
+}
+.auth-logo span {
+  color: var(--rang-urgu);
+}
+
+.auth-tavsif {
+  text-align: center;
+  color: var(--rang-matn-yumshoq);
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+/* ---- Tab tugmalari ---- */
+.tab-qator {
+  display: flex;
+  background: var(--rang-fon);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 28px;
+  gap: 4px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rang-matn-yumshoq);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab.faol {
+  background: var(--rang-yuza);
+  color: var(--rang-asosiy);
+  box-shadow: 0 1px 4px rgba(33,29,26,0.1);
+}
+
+/* ---- Maydonlar ---- */
+.maydon {
+  margin-bottom: 16px;
+}
+
+.maydon label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rang-matn);
+  margin-bottom: 6px;
+}
+
+.maydon input,
+.maydon select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--rang-chegara);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--rang-fon);
+  color: var(--rang-matn);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.maydon input:focus,
+.maydon select:focus {
+  border-color: var(--rang-asosiy);
+  background: #fff;
+}
+
+.maydon input.xato {
+  border-color: #E0793C;
+}
+
+.xato-xabar {
+  font-size: 12px;
+  color: var(--rang-urgu);
+  margin-top: 4px;
+  display: none;
+}
+
+.xato-xabar.korinsin {
+  display: block;
+}
+
+/* ---- Parol ko'rish tugmasi ---- */
+.parol-quti {
+  position: relative;
+}
+
+.parol-quti input {
+  padding-right: 44px;
+}
+
+.parol-koz {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--rang-matn-yumshoq);
+  font-size: 18px;
+  padding: 4px;
+}
+
+/* ---- Asosiy tugma ---- */
+.asosiy-tugma {
+  width: 100%;
+  padding: 13px;
+  background: var(--rang-urgu);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.asosiy-tugma:hover {
+  background: #c9672e;
+}
+
+.asosiy-tugma:active {
+  transform: scale(0.98);
+}
+
+.asosiy-tugma:disabled {
+  background: var(--rang-chegara);
+  color: var(--rang-matn-yumshoq);
+  cursor: not-allowed;
+}
+
+/* ---- Ajratuvchi chiziq ---- */
+.ajratuvchi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--rang-matn-yumshoq);
+  font-size: 12px;
+}
+
+.ajratuvchi::before,
+.ajratuvchi::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rang-chegara);
+}
+
+/* ---- Muvaffaqiyat paneli ---- */
+.muvaffaqiyat-panel {
+  display: none;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.muvaffaqiyat-panel.korinsin {
+  display: block;
+}
+
+.muvaffaqiyat-doira {
+  width: 64px;
+  height: 64px;
+  background: rgba(63,125,92,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 28px;
+}
+
+/* ---- Forma bloklari ---- */
+.forma-blok {
+  display: none;
+}
+
+.forma-blok.korinsin {
+  display: block;
+}
+
+/* ---- Yordam matni ---- */
+.yordam-matn {
+  text-align: center;
+  font-size: 13px;
+  color: var(--rang-matn-yumshoq);
+}
+
+.yordam-matn a {
+  color: var(--rang-urgu);
+  font-weight: 600;
+  text-decoration: none;
+}

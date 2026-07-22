@@ -1,0 +1,297 @@
+/* ============ SAVOL SAHIFASI STILLARI ============ */
+
+.savol-sahifa {
+  max-width: 780px;
+  margin: 28px auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---- Orqaga tugma ---- */
+.orqaga-tugma {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rang-matn-yumshoq);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.orqaga-tugma:hover {
+  color: var(--rang-asosiy);
+}
+
+/* ---- To'liq savol kartasi ---- */
+.savol-to-liq {
+  background: var(--rang-yuza);
+  border: 1px solid var(--rang-chegara);
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow: 0 2px 10px rgba(33,29,26,0.06);
+}
+
+.savol-sarlavha {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 10px 0 16px;
+  color: var(--rang-matn);
+}
+
+.savol-matn {
+  font-size: 15px;
+  color: var(--rang-matn-yumshoq);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.savol-muallif {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rang-chegara);
+}
+
+.muallif-ism {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rang-matn);
+}
+
+.muallif-sinf {
+  font-size: 12px;
+  color: var(--rang-matn-yumshoq);
+}
+
+.savol-foydali {
+  margin-left: auto;
+}
+
+.foydali-tugma {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--rang-chegara);
+  border-radius: 999px;
+  background: var(--rang-fon);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rang-matn-yumshoq);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.foydali-tugma:hover {
+  border-color: var(--rang-asosiy);
+  color: var(--rang-asosiy);
+}
+.foydali-tugma.faol {
+  background: rgba(47,72,88,0.08);
+  border-color: var(--rang-asosiy);
+  color: var(--rang-asosiy);
+}
+
+/* ---- Bo'lim sarlavhasi ---- */
+.bolim-sarlavha {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--rang-matn);
+  margin-bottom: 16px;
+}
+
+/* ---- Javoblar ro'yxati ---- */
+.javoblar-bolim {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.javob-karta {
+  display: flex;
+  gap: 16px;
+  background: var(--rang-yuza);
+  border: 1px solid var(--rang-chegara);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+  transition: box-shadow 0.2s;
+}
+.javob-karta:hover {
+  box-shadow: 0 2px 12px rgba(33,29,26,0.08);
+}
+
+/* Tasdiqlangan javob — yashil chiziq va fon */
+.tasdiqlangan-javob {
+  border-left: 4px solid #3F7D5C;
+  background: rgba(63,125,92,0.03);
+}
+
+/* Ovoz berish ustuni */
+.javob-ustun {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 36px;
+}
+
+.ovoz-tugma {
+  background: none;
+  border: 1px solid var(--rang-chegara);
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--rang-matn-yumshoq);
+  transition: all 0.2s;
+}
+.ovoz-tugma:hover {
+  background: rgba(47,72,88,0.08);
+  border-color: var(--rang-asosiy);
+  color: var(--rang-asosiy);
+}
+.ovoz-tugma.faol {
+  background: var(--rang-asosiy);
+  border-color: var(--rang-asosiy);
+  color: #fff;
+}
+
+.ovoz-son {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rang-matn);
+}
+
+.tasdiqlangan-belgi {
+  width: 24px;
+  height: 24px;
+  background: #3F7D5C;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Javob matni */
+.javob-mazmun {
+  flex: 1;
+}
+
+.javob-mazmun p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--rang-matn);
+  margin-bottom: 16px;
+}
+
+.javob-alt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rang-chegara);
+}
+
+/* Kichik avatar */
+.avatar.kichik {
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+}
+
+/* ---- Javob yozish ---- */
+.javob-yozish {
+  background: var(--rang-yuza);
+  border: 1px solid var(--rang-chegara);
+  border-radius: 16px;
+  padding: 28px 32px;
+}
+
+.javob-forma {
+  display: flex;
+  gap: 14px;
+}
+
+.javob-input-quti {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.javob-input-quti textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--rang-chegara);
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--rang-fon);
+  color: var(--rang-matn);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+  line-height: 1.6;
+}
+.javob-input-quti textarea:focus {
+  border-color: var(--rang-asosiy);
+  background: #fff;
+}
+.javob-input-quti textarea.xato {
+  border-color: var(--rang-urgu);
+}
+
+.xato-xabar {
+  font-size: 12px;
+  color: var(--rang-urgu);
+  display: none;
+}
+.xato-xabar.korinsin {
+  display: block;
+}
+
+.javob-forma-alt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.belgi-son {
+  font-size: 12px;
+  color: var(--rang-matn-yumshoq);
+}
+
+/* ---- Muvaffaqiyat xabari ---- */
+.muvaffaqiyat-xabar {
+  display: none;
+  background: rgba(63,125,92,0.08);
+  border: 1px solid rgba(63,125,92,0.3);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #3F7D5C;
+  font-weight: 600;
+  text-align: center;
+}
+.muvaffaqiyat-xabar.korinsin {
+  display: block;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .savol-to-liq { padding: 20px 18px; }
+  .savol-sarlavha { font-size: 20px; }
+  .javob-karta { padding: 16px; }
+  .javob-yozish { padding: 20px 18px; }
+  .savol-muallif { flex-wrap: wrap; }
+  .savol-foydali { margin-left: 0; }
+}

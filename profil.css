@@ -1,0 +1,116 @@
+/* ============ PROFIL SAHIFASI STILLARI ============ */
+
+.profil-sahifa {
+  max-width: 780px;
+  margin: 28px auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profil-karta {
+  background: var(--rang-yuza);
+  border: 1px solid var(--rang-chegara);
+  border-radius: 16px;
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 10px rgba(33,29,26,0.06);
+}
+
+.profil-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--rang-asosiy);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.profil-ism {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--rang-matn);
+}
+
+.profil-meta {
+  font-size: 13px;
+  color: var(--rang-matn-yumshoq);
+  margin-top: 4px;
+}
+
+.profil-ball {
+  margin-left: auto;
+  text-align: center;
+  padding: 10px 18px;
+  background: var(--rang-fon);
+  border-radius: 12px;
+}
+.profil-ball .son {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--rang-urgu);
+  display: block;
+}
+.profil-ball .label {
+  font-size: 11px;
+  color: var(--rang-matn-yumshoq);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profil-bolim {
+  background: var(--rang-yuza);
+  border: 1px solid var(--rang-chegara);
+  border-radius: 16px;
+  padding: 22px 26px;
+}
+
+.profil-bolim h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rang-matn);
+  margin-bottom: 14px;
+}
+
+.profil-royxat-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rang-chegara);
+  gap: 12px;
+}
+.profil-royxat-band:last-child { border-bottom: none; }
+.profil-royxat-band a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rang-matn);
+}
+.profil-royxat-band a:hover { color: var(--rang-asosiy); }
+.profil-royxat-band .yordamchi-matn {
+  font-size: 12px;
+  color: var(--rang-matn-yumshoq);
+  white-space: nowrap;
+}
+
+.chiqish-tugma-katta {
+  align-self: flex-start;
+  padding: 11px 22px;
+  background: transparent;
+  border: 1px solid var(--rang-chegara);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rang-urgu);
+  cursor: pointer;
+}
+.chiqish-tugma-katta:hover { border-color: var(--rang-urgu); }

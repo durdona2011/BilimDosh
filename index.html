@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilimdosh — O'quvchilar uchun savol-javob platformasi</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- ============ PWA SOZLAMALARI ============ -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2F4858">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="header__ichki">
+      <div class="logo">Bilim<span>dosh</span></div>
+
+      <nav class="nav">
+        <a href="index.html" class="faol">Lenta</a>
+        <a href="testlar.html">Testlar</a>
+        <a href="reyting.html">Reyting</a>
+        <a href="profil.html">Profil</a>
+      </nav>
+
+      <div class="header__amallar" id="header-amallar"></div>
+    </div>
+  </header>
+
+  <!-- ============ ASOSIY KOMPONOVKA ============ -->
+  <main class="asosiy-komponovka">
+
+    <!-- ----- CHAP PANEL: fanlar bo'yicha filtr ----- -->
+    <aside class="panel">
+      <h3>Fanlar</h3>
+      <ul class="fanlar-royxati" id="fanlar-royxati">
+        <li><a href="#" data-fan="" class="faol-fan">Barchasi <span class="son" id="son-barchasi">0</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- ----- O'RTA: savollar lentasi ----- -->
+    <section class="lenta">
+
+      <!-- Tezkor savol yozish -->
+      <div class="savol-yozish-qisqa">
+        <div class="avatar" id="yozish-avatar">?</div>
+        <input type="text" id="savol-input" placeholder="Savolingizni yozing...">
+        <select class="fan-tanlov" id="savol-fan-tanlov">
+          <option value="Umumiy">Umumiy</option>
+        </select>
+        <button class="tugma tugma--asosiy" id="savol-yuborish-tugma">Yuborish</button>
+      </div>
+
+      <!-- Qidiruv -->
+      <input type="text" id="qidiruv-input" class="qidiruv-maydon" placeholder="🔍 Savollarni qidirish...">
+
+      <!-- Namuna kontent qo'shish (faqat bo'sh bo'lganda ko'rinadi) -->
+      <div id="namuna-blok"></div>
+
+      <!-- Savollar shu yerga JS orqali chiziladi -->
+      <div id="lenta-royxat"></div>
+
+    </section>
+
+    <!-- ----- O'NG PANEL: top yordamchilar ----- -->
+    <aside class="panel">
+      <h3>Haftaning top yordamchilari</h3>
+      <div id="top-yordamchilar"></div>
+    </aside>
+
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="db.js"></script>
+  <script src="script.js"></script>
+
+  <!-- ============ SERVICE WORKERNI YOQISH ============ -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(() => console.log('Service worker muvaffaqiyatli ro\'yxatdan o\'tdi'))
+          .catch((xato) => console.log('Service worker xatosi:', xato));
+      });
+    }
+  </script>
+</body>
+</html>

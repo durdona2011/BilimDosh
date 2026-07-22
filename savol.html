@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilimdosh — Savol</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="savol.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2F4858">
+  <link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header__ichki">
+      <a href="index.html" class="logo">Bilim<span>dosh</span></a>
+      <nav class="nav">
+        <a href="index.html">Lenta</a>
+        <a href="testlar.html">Testlar</a>
+        <a href="reyting.html">Reyting</a>
+        <a href="profil.html">Profil</a>
+      </nav>
+      <div class="header__amallar" id="header-amallar"></div>
+    </div>
+  </header>
+
+  <!-- ===== ASOSIY QISM ===== -->
+  <main class="savol-sahifa">
+
+    <!-- Orqaga tugma -->
+    <a href="index.html" class="orqaga-tugma">← Lentaga qaytish</a>
+
+    <!-- ===== SAVOL KARTASI ===== -->
+    <article class="savol-to-liq" id="savol-blok">
+      <div class="savol-karta__meta">
+        <span class="fan-belgisi" id="savol-fan">Matematika</span>
+        <span class="vaqt" id="savol-vaqt">15 daqiqa oldin</span>
+      </div>
+
+      <h1 class="savol-sarlavha" id="savol-sarlavha">
+        Kvadrat tenglamani diskriminant orqali qanday yechish kerak?
+      </h1>
+
+      <p class="savol-matn" id="savol-matn">
+        9-sinf algebra fanidan, ax²+bx+c=0 ko'rinishidagi tenglamani yechishda
+        chalkashib qoldim. Diskriminantni qanday hisoblayman va natijani qanday
+        talqin qilaman? Oddiy misol bilan tushuntirib bersangiz juda yaxshi bo'lardi.
+      </p>
+
+      <div class="savol-muallif">
+        <div class="avatar" id="savol-avatar">AZ</div>
+        <div>
+          <div class="muallif-ism" id="savol-muallif-ism">Aziz Z.</div>
+          <div class="muallif-sinf" id="savol-muallif-sinf">9-sinf</div>
+        </div>
+        <div class="savol-foydali">
+          <button class="foydali-tugma" id="foydali-btn" onclick="foydaliToggle()">
+            👍 Foydali <span id="foydali-son">0</span>
+          </button>
+        </div>
+      </div>
+      <div id="savol-amallar" style="margin-top:10px"></div>
+    </article>
+
+    <!-- ===== JAVOBLAR ===== -->
+    <section class="javoblar-bolim">
+      <h2 class="bolim-sarlavha">
+        Javoblar · <span id="javob-son">2</span> ta
+      </h2>
+
+      <div id="javoblar-royxat"></div>
+    </section>
+
+    <!-- ===== JAVOB YOZISH ===== -->
+    <section class="javob-yozish" id="javob-yozish-blok">
+      <h2 class="bolim-sarlavha">Javob yozing</h2>
+
+      <div class="javob-forma">
+        <div class="javob-avatar">
+          <div class="avatar" id="javob-yozuvchi-avatar">?</div>
+        </div>
+        <div class="javob-input-quti">
+          <textarea
+            id="javob-matn"
+            placeholder="Javobingizni batafsil yozing... Formulalar, misollar qo'shsangiz yanada foydali bo'ladi!"
+            rows="5"
+          ></textarea>
+          <div class="xato-xabar" id="javob-xato">Javob kamida 10 ta belgi bo'lishi kerak</div>
+          <div class="javob-forma-alt">
+            <span class="belgi-son" id="belgi-son">0 / 1000</span>
+            <button class="tugma tugma--asosiy" onclick="javobYuborish()">
+              Javob yuborish →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="db.js"></script>
+  <script src="savol.js"></script>
+</body>
+</html>
